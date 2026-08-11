@@ -8,7 +8,6 @@ import {
   clampMonths,
   clampAppUsers,
   premiumCycle,
-  generateAppUsernames,
   DEMO_APP_USER_DAYS,
   FEATURE_OPTIONS,
   defaultFeatures,
@@ -363,28 +362,6 @@ export default function SignupForm({ planId = "demo", initialCycle = null }) {
                     <p className="text-xs text-muted">{plan.appUsers.helper}</p>
                   </div>
 
-                  {form.companyName.trim() && (
-                    <p className="mt-2 text-xs text-muted">
-                      We&apos;ll create{" "}
-                      <span className="font-semibold text-dark">
-                        {generateAppUsernames(form.companyName, 1)[0]}
-                      </span>
-                      {appUsersNum > 1 && (
-                        <>
-                          {" … "}
-                          <span className="font-semibold text-dark">
-                            {
-                              generateAppUsernames(
-                                form.companyName,
-                                appUsersNum,
-                              )[appUsersNum - 1]
-                            }
-                          </span>
-                        </>
-                      )}
-                      .
-                    </p>
-                  )}
                   {errors.appUsers && (
                     <p className="mt-1 text-xs font-semibold text-red-500">
                       {errors.appUsers}
